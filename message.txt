@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Course - NINJA_DARK</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #00ff00;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(0deg, rgba(0, 255, 0, 0.03) 0px, transparent 1px, transparent 2px, rgba(0, 255, 0, 0.03) 3px),
+                repeating-linear-gradient(90deg, rgba(0, 255, 0, 0.03) 0px, transparent 1px, transparent 2px, rgba(0, 255, 0, 0.03) 3px);
+            pointer-events: none;
+            z-index: -1;
+            animation: matrix 20s linear infinite;
+        }
+
+        @keyframes matrix {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #00ff00;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: scan 3s infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #00ff00; }
+            to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00, 0 0 40px #00ff00, 0 0 50px #00ff00; }
+        }
+
+        .subtitle {
+            color: #00cc00;
+            font-size: 1.2em;
+        }
+
+        .module {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #00ff00;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .module:hover::before {
+            left: 100%;
+        }
+
+        .module:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.6);
+            transform: translateY(-5px);
+            border-color: #00ffff;
+        }
+
+        .module h2 {
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-shadow: 0 0 5px #00ff00;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .module h2::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #00ffff;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.3; }
+        }
+
+        .module h3 {
+            color: #00cc00;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .lesson {
+            background: rgba(0, 50, 0, 0.3);
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #00ff00;
+            transition: all 0.3s ease;
+        }
+
+        .lesson:hover {
+            background: rgba(0, 80, 0, 0.4);
+            border-left: 3px solid #00ffff;
+            transform: translateX(5px);
+        }
+
+        .code-example {
+            background: #000;
+            border: 1px solid #00ff00;
+            padding: 15px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        .code-example::before {
+            content: ">>> CODE";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background: #000;
+            padding: 0 5px;
+            font-size: 0.8em;
+            color: #00ffff;
+        }
+
+        .warning {
+            background: rgba(255, 0, 0, 0.15);
+            border-left: 4px solid #ff0000;
+            padding: 10px;
+            margin: 10px 0;
+            color: #ff6666;
+            animation: warningPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 0, 0.3); }
+            50% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); }
+        }
+
+        .tip {
+            background: rgba(0, 150, 255, 0.15);
+            border-left: 4px solid #0099ff;
+            padding: 10px;
+            margin: 10px 0;
+            color: #66b3ff;
+            position: relative;
+        }
+
+        .tip::before {
+            content: "💡";
+            position: absolute;
+            left: -20px;
+            top: 10px;
+            font-size: 1.2em;
+            animation: tipFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes tipFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 5px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #00cc00;
+            margin-top: 30px;
+        }
+
+        .progress-bar {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            height: 35px;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .progress {
+            background: linear-gradient(90deg, #00ff00, #00ffff, #00ff00);
+            background-size: 200% 100%;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            animation: progressShine 3s linear infinite;
+        }
+
+        @keyframes progressShine {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        button {
+            background: linear-gradient(45deg, #00ff00, #00cc00);
+            color: #000;
+            border: 2px solid #00ff00;
+            padding: 12px 25px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #00ffff, #00ff00);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ CYBERSECURITY COURSE ⚡</h1>
+            <div class="subtitle">by NINJA_DARK</div>
+            <p style="margin-top: 10px;">Master the Art of Digital Defense</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress">0% Complete</div>
+        </div>
+
+        <div class="module">
+            <h2>🔒 Module 1: Introduction to Cybersecurity</h2>
+            
+            <div class="lesson">
+                <h3>What is Cybersecurity?</h3>
+                <p>Cybersecurity is the practice of protecting systems, networks, and programs from digital attacks. These attacks usually aim to access, change, or destroy sensitive information, extort money, or interrupt normal business processes.</p>
+                
+                <div class="tip">
+                    <strong>💡 Key Concept:</strong> The CIA Triad - Confidentiality, Integrity, and Availability are the three main pillars of cybersecurity.
+                </div>
+            </div>
+
+            <div class="lesson">
+                <h3>Types of Cyber Threats</h3>
+                <ul>
+                    <li><strong>Malware:</strong> Malicious software including viruses, worms, trojans, and ransomware</li>
+                    <li><strong>Phishing:</strong> Fraudulent attempts to obtain sensitive information</li>
+                    <li><strong>SQL Injection:</strong> Code injection technique to attack data-driven applications</li>
+                    <li><strong>DDoS Attacks:</strong> Overwhelming systems with traffic</li>
+                    <li><strong>Man-in-the-Middle:</strong> Intercepting communication between two parties</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module">
+            <h2>🛡️ Module 2: Network Security Fundamentals</h2>
+            
+            <div class="lesson">
+                <h3>Understanding Network Protocols</h3>
+                <p>Network protocols are rules that govern data communication. Key protocols include:</p>
+                <ul>
+                    <li>TCP/IP - Transmission Control Protocol/Internet Protocol</li>
+                    <li>HTTP/HTTPS - Hypertext Transfer Protocol (Secure)</li>
+                    <li>FTP/SFTP - File Transfer Protocol (Secure)</li>
+                    <li>SSH - Secure Shell</li>
+                    <li>DNS - Domain Name System</li>
+                </ul>
+                
+                <div class="code-example">
+# Basic network scan using nmap (educational purposes)
+nmap -sV 192.168.1.0/24
+
+# Check open ports
+netstat -an | grep LISTEN
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Warning:</strong> Only scan networks you own or have explicit permission to test. Unauthorized scanning is illegal.
+                </div>
+            </div>
+
+            <div class="lesson">
+                <h3>Firewalls and IDS/IPS</h3>
+                <p><strong>Firewalls</strong> act as barriers between trusted and untrusted networks, filtering traffic based on security rules.</p>
+                <p><strong>IDS (Intrusion Detection System)</strong> monitors network traffic for suspicious activity.</p>
+                <p><strong>IPS (Intrusion Prevention System)</strong> actively blocks detected threats.</p>
+            </div>
+        </div>
+
+        <div class="module">
+            <h2>🔐 Module 3: Cryptography Basics</h2>
+            
+            <div class="lesson">
+                <h3>Encryption Methods</h3>
+                <p><strong>Symmetric Encryption:</strong> Same key for encryption and decryption (AES, DES)</p>
+                <p><strong>Asymmetric Encryption:</strong> Public and private key pairs (RSA, ECC)</p>
+                
+                <div class="code-example">
+# Simple Caesar Cipher Example (Python)
+def caesar_encrypt(text, shift):
+    result = ""
+    for char in text:
+        if char.isalpha():
+            shift_base = 65 if char.isupper() else 97
+            result += chr((ord(char) - shift_base + shift) % 26 + shift_base)
+        else:
+            result += char
+    return result
+
+# Example usage
+encrypted = caesar_encrypt("HELLO NINJA", 3)
+print(encrypted)  # Output: KHOOR QLQMD
+                </div>
+            </div>
+
+            <div class="lesson">
+                <h3>Hashing</h3>
+                <p>Hash functions create fixed-size outputs from variable-size inputs. Common algorithms: MD5, SHA-1, SHA-256, bcrypt</p>
+                
+                <div class="tip">
+                    <strong>💡 Best Practice:</strong> Always use salted hashes for password storage and prefer SHA-256 or bcrypt over MD5.
+                </div>
+            </div>
+        </div>
+
+        <div class="module">
+            <h2>🔍 Module 4: Web Application Security</h2>
+            
+            <div class="lesson">
+                <h3>Common Web Vulnerabilities (OWASP Top 10)</h3>
+                <ul>
+                    <li>Injection Flaws (SQL, NoSQL, Command)</li>
+                    <li>Broken Authentication</li>
+                    <li>Sensitive Data Exposure</li>
+                    <li>XML External Entities (XXE)</li>
+                    <li>Broken Access Control</li>
+                    <li>Security Misconfiguration</li>
+                    <li>Cross-Site Scripting (XSS)</li>
+                    <li>Insecure Deserialization</li>
+                    <li>Using Components with Known Vulnerabilities</li>
+                    <li>Insufficient Logging & Monitoring</li>
+                </ul>
+            </div>
+
+            <div class="lesson">
+                <h3>SQL Injection Prevention</h3>
+                <div class="code-example">
+// BAD - Vulnerable to SQL Injection
+query = "SELECT * FROM users WHERE username='" + username + "'";
+
+// GOOD - Using Prepared Statements
+PreparedStatement stmt = conn.prepareStatement(
+    "SELECT * FROM users WHERE username = ?"
+);
+stmt.setString(1, username);
+                </div>
+                
+                <div class="warning">
+                    <strong>⚠️ Never trust user input:</strong> Always validate, sanitize, and use parameterized queries.
+                </div>
+            </div>
+        </div>
+
+        <div class="module">
+            <h2>🎯 Module 5: Penetration Testing Basics</h2>
+            
+            <div class="lesson">
+                <h3>Phases of Penetration Testing</h3>
+                <ol>
+                    <li><strong>Reconnaissance:</strong> Gathering information about the target</li>
+                    <li><strong>Scanning:</strong> Identifying open ports and services</li>
+                    <li><strong>Gaining Access:</strong> Exploiting vulnerabilities</li>
+                    <li><strong>Maintaining Access:</strong> Establishing persistence</li>
+                    <li><strong>Covering Tracks:</strong> Removing evidence</li>
+                    <li><strong>Reporting:</strong> Documenting findings</li>
+                </ol>
+            </div>
+
+            <div class="lesson">
+                <h3>Essential Tools</h3>
+                <ul>
+                    <li><strong>Nmap:</strong> Network scanning and discovery</li>
+                    <li><strong>Metasploit:</strong> Penetration testing framework</li>
+                    <li><strong>Burp Suite:</strong> Web application security testing</li>
+                    <li><strong>Wireshark:</strong> Network protocol analyzer</li>
+                    <li><strong>John the Ripper:</strong> Password cracking</li>
+                </ul>
+                
+                <div class="warning">
+                    <strong>⚠️ Legal Notice:</strong> Only perform penetration testing on systems you own or have written permission to test. Unauthorized access is a crime.
+                </div>
+            </div>
+        </div>
+
+        <div class="module">
+            <h2>🛠️ Module 6: Security Best Practices</h2>
+            
+            <div class="lesson">
+                <h3>Personal Security Hygiene</h3>
+                <ul>
+                    <li>Use strong, unique passwords for each account</li>
+                    <li>Enable two-factor authentication (2FA)</li>
+                    <li>Keep software and systems updated</li>
+                    <li>Be cautious with email attachments and links</li>
+                    <li>Use a VPN on public Wi-Fi</li>
+                    <li>Regular backups of important data</li>
+                    <li>Use encrypted communication tools</li>
+                </ul>
+            </div>
+
+            <div class="lesson">
+                <h3>Organizational Security</h3>
+                <ul>
+                    <li>Implement principle of least privilege</li>
+                    <li>Regular security audits and assessments</li>
+                    <li>Employee security awareness training</li>
+                    <li>Incident response plan</li>
+                    <li>Network segmentation</li>
+                    <li>Regular penetration testing</li>
+                    <li>Security monitoring and logging</li>
+                </ul>
+                
+                <div class="tip">
+                    <strong>💡 Remember:</strong> Security is not a product, it's a process. Stay vigilant and keep learning!
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <button onclick="updateProgress()">Mark Module Complete</button>
+            <button onclick="resetProgress()">Reset Progress</button>
+        </div>
+
+        <div class="discord-section" style="background: rgba(88, 101, 242, 0.1); border: 2px solid #5865F2; padding: 30px; margin: 30px 0; border-radius: 10px; text-align: center;">
+            <h2 style="color: #5865F2; text-shadow: 0 0 10px #5865F2; margin-bottom: 15px;">💬 Join Our Community</h2>
+            <p style="color: #00ff00; margin-bottom: 20px;">Connect with other cybersecurity enthusiasts, get help, and share knowledge!</p>
+            <a href="https://discord.gg/eV57vvVy9T" target="_blank" style="text-decoration: none;">
+                <button style="background: linear-gradient(45deg, #5865F2, #7289DA); border-color: #5865F2; font-size: 1.1em; padding: 15px 30px;">
+                    🎮 Join Discord Server
+                </button>
+            </a>
+            <p style="color: #00cc00; margin-top: 15px; font-size: 0.9em;">Get exclusive tips, resources, and support from NINJA_DARK</p>
+        </div>
+
+        <footer>
+            <p>🥷 Created by NINJA_DARK | Keep Learning, Stay Secure 🔐</p>
+            <p style="font-size: 0.8em; margin-top: 10px;">For educational purposes only. Always practice ethical hacking.</p>
+            <p style="font-size: 0.8em; margin-top: 5px; color: #5865F2;">Discord: <a href="https://discord.gg/eV57vvVy9T" target="_blank" style="color: #7289DA; text-decoration: none;">discord.gg/eV57vvVy9T</a></p>
+        </footer>
+    </div>
+
+    <script>
+        let completedModules = 0;
+        const totalModules = 6;
+
+        // Matrix rain effect
+        function createMatrixRain() {
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.pointerEvents = 'none';
+            canvas.style.zIndex = '-1';
+            canvas.style.opacity = '0.15';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?/~`';
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#00ff00';
+                ctx.font = fontSize + 'px monospace';
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+
+            setInterval(draw, 33);
+        }
+
+        createMatrixRain();
+
+        function updateProgress() {
+            if (completedModules < totalModules) {
+                completedModules++;
+                const percentage = (completedModules / totalModules) * 100;
+                const progressBar = document.getElementById('progress');
+                progressBar.style.width = percentage + '%';
+                progressBar.textContent = Math.round(percentage) + '% Complete';
+                
+                if (completedModules === totalModules) {
+                    showCompletionAnimation();
+                }
+            }
+        }
+
+        function showCompletionAnimation() {
+            const celebration = document.createElement('div');
+            celebration.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0, 0, 0, 0.95);
+                border: 3px solid #00ff00;
+                padding: 40px;
+                border-radius: 10px;
+                z-index: 1000;
+                text-align: center;
+                box-shadow: 0 0 50px rgba(0, 255, 0, 0.8);
+                animation: popIn 0.5s ease-out;
+            `;
+            celebration.innerHTML = `
+                <h2 style="color: #00ff00; font-size: 2em; margin-bottom: 20px; text-shadow: 0 0 20px #00ff00;">🎉 MISSION COMPLETE 🎉</h2>
+                <p style="color: #00ffff; font-size: 1.2em; margin-bottom: 20px;">You have mastered the Cybersecurity Course!</p>
+                <p style="color: #00ff00;">Keep practicing and stay secure! 🔐</p>
+                <button onclick="this.parentElement.remove()" style="margin-top: 20px;">ACKNOWLEDGE</button>
+            `;
+            document.body.appendChild(celebration);
+
+            setTimeout(() => {
+                celebration.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => celebration.remove(), 500);
+            }, 5000);
+        }
+
+        function resetProgress() {
+            if (confirm('⚠️ Are you sure you want to reset your progress?')) {
+                completedModules = 0;
+                const progressBar = document.getElementById('progress');
+                progressBar.style.width = '0%';
+                progressBar.textContent = '0% Complete';
+            }
+        }
+
+        // Add fade-in animation for modules on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.module').forEach(module => {
+            module.style.opacity = '0';
+            observer.observe(module);
+        });
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes popIn {
+                from {
+                    transform: translate(-50%, -50%) scale(0.5);
+                    opacity: 0;
+                }
+                to {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+            }
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: translate(-50%, -50%) scale(0.8);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
